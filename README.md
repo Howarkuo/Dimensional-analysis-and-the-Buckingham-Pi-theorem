@@ -158,10 +158,10 @@ $$
 
 ### 3. Turbulent velocity near a wall
 
-The mean velocity $\bar u$ depends on wall shear stress $\tau_w$, distance $y$, density $\rho$, and dynamic viscosity $\mu$. Choose $\tau_w,\rho,\mu$ as repeating variables. The friction velocity $u_*=\sqrt{\tau_w/\rho}$ and kinematic viscosity $\nu=\mu/\rho$ provide velocity and length scales $u_*$ and $\nu/u_*$. Therefore,
+The mean velocity $\bar u$ depends on wall shear stress $\tau_w$, distance $y$, density $\rho$, and dynamic viscosity $\mu$. Choose $\tau_w,\rho,\mu$ as repeating variables. The friction velocity $u_{\ast}=\sqrt{\tau_w/\rho}$ and kinematic viscosity $\nu=\mu/\rho$ provide velocity and length scales $u_{\ast}$ and $\nu/u_{\ast}$. Therefore,
 
 $$
-\boxed{u^+=\frac{\bar u}{u_*}=f(y^+),\qquad y^+=\frac{yu_*}{\nu}}.
+\boxed{u^{+} = \frac{\bar{u}}{u_{\ast}} = f(y^{+}), \qquad y^{+} = \frac{y u_{\ast}}{\nu}}
 $$
 
 The plot uses two illustrative smooth-wall approximations, $u^+=y^+$ in the viscous sublayer and $u^+=\ln(y^+)/0.41+5.2$ in the log-law region. The shaded buffer layer is the transition between the plotted approximations.
