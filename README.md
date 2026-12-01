@@ -151,7 +151,7 @@ $$
 P_p=P_m(A_p/A_m)^{7/2}=(1\,\mathrm W)\,10^{7/2}=3.16\,\mathrm{kW}.
 $$
 
-![Wave period and power versus length scale](figures/wave_energy_scale_up.png)
+![Wave period and power versus length scale](wave_energy_scale_up.png)
 
 ### 3. Turbulent velocity near a wall
 
@@ -163,7 +163,7 @@ $$
 
 The plot uses two illustrative smooth-wall approximations, $u^+=y^+$ in the viscous sublayer and $u^+=\ln(y^+)/0.41+5.2$ in the log-law region. The shaded buffer layer is the transition between the plotted approximations.
 
-![Dimensionless near-wall velocity profile](figures/turbulent_wall_velocity.png)
+![Dimensionless near-wall velocity profile](turbulent_wall_velocity.png)
 
 ### 4. Drag on a smooth sphere
 
