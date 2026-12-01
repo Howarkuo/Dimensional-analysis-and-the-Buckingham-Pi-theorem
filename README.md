@@ -166,7 +166,63 @@ $$
 
 The plot uses two illustrative smooth-wall approximations, $u^+=y^+$ in the viscous sublayer and $u^+=\ln(y^+)/0.41+5.2$ in the log-law region. The shaded buffer layer is the transition between the plotted approximations.
 
+#### Reading the plot
+
+The orange line is the logarithmic law $u^+=\ln(y^+)/\kappa+B$, with $\kappa=0.41$ and $B=5.2$ in the Python script. It appears straight because the horizontal axis is logarithmic. Each tenfold increase in $y^+$ raises $u^+$ by $\ln(10)/\kappa\approx5.62$. On the same axes, the blue viscous-sublayer law $u^+=y^+$ appears curved.
+
+The shaded band marks the approximate buffer layer, $5<y^+<30$. The plot shows the two limiting laws on either side. The continuous model below gives a velocity profile through the shaded region.
 ![Dimensionless near-wall velocity profile](turbulent_wall_velocity.png)
+
+#### Deriving the viscous and logarithmic laws
+
+Approximate the total shear in the near-wall region by the wall shear stress $\tau_w$. For a mean velocity that increases away from the wall, Prandtl's mixing-length model gives
+
+$$
+\tau_w\approx
+\underbrace{\mu\frac{d\bar u}{dy}}_{\text{viscous shear}}
++
+\underbrace{\rho\ell_m^2\left(\frac{d\bar u}{dy}\right)^2}_{\text{modeled turbulent shear}},
+$$
+
+where $\ell_m$ is the mixing length for turbulent momentum transport. Define $S^+=du^+/dy^+$ and $\ell_m^+=\ell_m u_*/\nu$. Because $d\bar u/dy=(u_*^2/\nu)S^+$ and $\tau_w=\rho u_*^2$, dividing the balance by $\tau_w$ gives
+
+$$
+1\approx S^++(\ell_m^+S^+)^2.
+$$
+
+- **Viscous sublayer.** The turbulent contribution is small, so $S^+\approx1$. Integrating with the no-slip condition $u^+(0)=0$ gives $u^+\approx y^+$.
+- **Log layer.** The turbulent contribution dominates, and the mixing length scales with wall distance as $\ell_m^+\approx\kappa y^+$. Taking the positive root gives $S^+\approx1/(\kappa y^+)$. Integration gives $u^+\approx\ln(y^+)/\kappa+B$. The integration constant $B$ is set by fitting the profile or matching it to a near-wall model.
+
+#### Deriving a continuous buffer-layer profile
+
+Retain both shear contributions and use the van Driest damped mixing length:
+
+$$
+\ell_m^+(y^+)=\kappa y^+\left(1-e^{-y^+/A^+}\right),
+\qquad A^+\approx26.
+$$
+
+The exponential damping suppresses turbulent mixing near the wall. Farther out, the damping factor approaches one. With the constant-shear approximation, the balance becomes a quadratic in $S^+$:
+
+$$
+(\ell_m^+)^2(S^+)^2+S^+-1=0
+\quad\Longrightarrow\quad
+S^+=\frac{2}{1+\sqrt{1+4(\ell_m^+)^2}}.
+$$
+
+The positive root gives an increasing velocity profile and remains finite at the wall. Integrating from $u^+(0)=0$ gives
+
+$$
+\boxed{
+u^+(y^+)=\int_0^{y^+}
+\frac{2\,d\eta}{1+\sqrt{1+4\left[\kappa\eta(1-e^{-\eta/A^+})\right]^2}}
+}.
+$$
+
+As $y^+\to0$, the integrand approaches $1$ and the profile approaches the viscous law. Farther out within the inner layer, the integrand approaches $1/(\kappa y^+)$ and the profile approaches a logarithmic law. The damped model sets its own intercept, which can differ from the plotted value $B=5.2$.
+
+[University of Iowa turbulence notes on the mixing-length derivation](https://stern.lab.uiowa.edu/sites/stern.lab.uiowa.edu/files/2025-11/Chapter-8-Bernard-Part-1.pdf#page=30)
+
 
 ### 4. Drag on a smooth sphere
 
