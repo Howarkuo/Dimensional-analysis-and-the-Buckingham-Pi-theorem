@@ -1,1 +1,185 @@
-# Dimensional-analysis-and-the-Buckingham-Pi-theorem
+# Dimensional analysis and the Buckingham $\Pi$ theorem
+
+ME 106 fluid mechanics notes, worked problems, and Python plots.
+
+## Dimensions and dimensional homogeneity
+
+A dimension identifies the physical type of a quantity. A radius has dimension $L$ and can be measured in meters, centimeters, or feet. Mechanical quantities can usually be expressed in terms of mass $M$, length $L$, and time $T$. For example, pressure has dimensions $ML^{-1}T^{-2}$.
+
+An equation is dimensionally homogeneous when terms added together have matching dimensions and the two sides have the same dimensions. In $F=ma$, both sides have dimensions $MLT^{-2}$.
+
+## Buckingham $\Pi$ theorem
+
+A dimensionally homogeneous relation among $k$ variables can be written using $k-r$ independent dimensionless products, where $r$ is the rank of the dimensional exponent matrix.
+
+1. List the variables, including the output, and write each variable's dimensions.
+2. Find $r$ and choose $r$ dimensionally independent repeating variables that span the dimensions of the problem. Leave the output outside this set when the inputs span the required dimensions.
+3. Multiply each remaining variable by powers of the repeating variables. Set the net exponent of each base dimension to zero.
+4. Write the dimensionless output as a function of the dimensionless inputs.
+
+With two groups, the usual form is $\Pi_1=f(\Pi_2)$. With one group and a single-valued output, the group is constant within the assumed model. Theory or measurements are needed to obtain that constant or the function $f$.
+
+## Lecture and discussion examples
+
+### Poiseuille flow in a circular pipe
+
+Let $G=\Delta p/\ell$ be the positive pressure drop per unit pipe length, $\mu$ the dynamic viscosity, $R$ the pipe radius, and $Q$ the volumetric flow rate. For steady, fully developed laminar flow of a Newtonian fluid, use $\mu,R,Q$ as the repeating variables. In the force–length–time basis,
+
+$$
+[G\mu^aR^bQ^c]=F^{1+a}L^{-3-2a+b+3c}T^{a-c}.
+$$
+
+The exponents vanish at $a=-1$, $b=4$, and $c=-1$. Therefore,
+
+$$
+\frac{GR^4}{\mu Q}=C,
+\qquad
+G=C\frac{\mu Q}{R^4}.
+$$
+
+The Poiseuille solution gives $C=8/\pi$. At fixed $Q$ and $\mu$, halving the radius increases the pressure gradient by a factor of 16.
+
+If density $\rho$ also affects the flow, use the mean velocity $\bar V=Q/(\pi R^2)$ to write
+
+$$
+\frac{GR^2}{\mu\bar V}=f\!\left(\frac{\rho\bar V R}{\mu}\right).
+$$
+
+The input is a radius-based Reynolds number. On a plot of the scaled pressure gradient versus this Reynolds number, the fully developed laminar result is a plateau at 8 with this normalization.
+
+### Bladder emptying
+
+Model the bladder as a pressurized reservoir draining through a vertical tube. The idealization uses $L$ as both the tube length and vertical drop, $d$ as the tube diameter, and $u$ as the mean outlet speed. The bladder gauge pressure $P$ and gravity drive the flow. The modeled balance is
+
+$$
+P+\rho gL
+=\frac{1}{2}\rho u^2+\frac{32\mu uL}{d^2}+\frac{4\sigma}{d}.
+$$
+
+The right-hand terms are the outlet kinetic energy per volume, Poiseuille viscous pressure loss, and the modeled surface-tension pressure jump. Dividing by $\rho gL$ gives
+
+$$
+\frac{P}{\rho gL}+1
+=\frac{u^2}{2gL}
++\frac{32\mu u}{\rho gd^2}
++\frac{4\sigma}{\rho gLd}.
+$$
+
+With $\mathrm{Re}_d=\rho ud/\mu$ and $\gamma=d/L$, the kinetic and viscous terms combine as $\tfrac12\rho u^2[1+64/(\mathrm{Re}_d\gamma)]$. The factor 64 comes from dividing 32 by $1/2$. Since $\mathrm{Re}_d$ includes $u$, the dimensional balance is simpler to solve directly as a quadratic in $u$.
+
+For an approximately constant outlet speed, $dV/dt=-u\pi d^2/4$, so the time to drain initial volume $V_0$ is
+
+$$
+t_{\mathrm{empty}}=\frac{4V_0}{\pi d^2u}.
+$$
+
+Under the gravity-dominated scaling $u\propto\sqrt{L}$, the **typed discussion handout** uses $V_0\propto M^{0.97}$, $d\propto M^{0.38}$, and $L\propto M^{0.41}$, where $M$ is body mass. This gives
+
+$$
+t_{\mathrm{empty}}\propto M^{0.97-2(0.38)-0.41/2}=M^{0.005}.
+$$
+
+The model predicts that a 100-fold increase in body mass raises emptying time by about 2.3%. The estimated increase in discharge rate nearly offsets the increase in initial volume.
+
+### Simple pendulum
+
+An ideal pendulum released from rest has period $T_p$, length $\ell$, gravitational acceleration $g$, and initial angle $\theta_0$. The dimensional rank is two. The angle in radians supplies one group by itself.
+
+$$
+\Pi_1=T_p\sqrt{g/\ell},\qquad
+\Pi_2=\theta_0,\qquad
+T_p=\sqrt{\ell/g}\,f(\theta_0).
+$$
+
+For small angles, the linearized equation of motion gives $f(\theta_0)\to2\pi$.
+
+### Schwarzschild radius and Planck length
+
+For a nonrotating, uncharged black hole, the variables $r_s,G,M,c$ yield the dimensionless group $r_sc^2/(GM)$. General relativity gives the coefficient 2, so $r_s=2GM/c^2$, or about 2.95 km per solar mass.
+
+Combining the reduced Planck constant $\hbar$, gravitational constant $G$, and speed of light $c$ into a length gives $\ell_P=\sqrt{\hbar G/c^3}\approx1.62\times10^{-35}\,\mathrm m$. The [discussion notebook](ME106_Dimensional_Analysis_Plots.ipynb) plots the Schwarzschild radius, a hypothetical sensitivity of Planck length to $\hbar$, and bladder emptying time.
+
+## Worked problem — Liquid drop breakup
+
+The drag force $F_d$ depends on liquid density $\rho$, drop speed $V$, drop diameter $D$, and surface tension $\sigma$. Surface tension is force per unit length, so $[\sigma]=MT^{-2}$. With $V,D,\rho$ as repeating variables, the two dimensionless groups are
+
+$$
+\Pi_1=\frac{F_d}{\rho V^2 D^2},\qquad
+\Pi_2=\frac{\sigma}{\rho V^2D}=\frac{1}{\mathrm{We}},
+\qquad
+\Pi_1=f(\Pi_2).
+$$
+
+If $F_{d,1}=0.01\,\mathrm N$ at $3\,\mathrm{m/s}$, doubling the speed while holding $D,\rho,\sigma$ fixed multiplies the force scale by four and divides $\Pi_2$ by four. Thus
+
+$$
+F_{d,2}=0.040\,\mathrm N\,
+\frac{f(\Pi_{2,1}/4)}{f(\Pi_{2,1})}.
+$$
+
+The value is $0.040\,\mathrm N$ if the dimensionless force coefficient is unchanged. One measurement fixes only one point on $f$.
+
+## Problem set
+
+### 1. Pump pressure rise
+
+The output $\Delta p$ depends on fluid density $\rho$, volumetric flow rate $Q$, impeller diameter $D$, and angular speed $\omega$. With $\rho,D,\omega$ as repeating variables, $\omega D$ is a speed scale. Consequently,
+
+$$
+\boxed{\frac{\Delta p}{\rho\omega^2D^2}
+=f\!\left(\frac{Q}{\omega D^3}\right)}.
+$$
+
+The pressure scale is density times speed squared. The flow-rate scale is speed times area.
+
+### 2. Wave energy converter
+
+Power $P$ depends on wavelength $\lambda$, wave amplitude $A$, gravity $g$, density $\rho$, wave period $\tau$, and foil diameter $D$ and length $L$. With $\rho,g,A$ as repeating variables, $[P\rho^a g^b A^c]=M^{1+a}L^{2-3a+b+c}T^{-3-2b}$. Solving gives $a=-1$, $b=-3/2$, and $c=-7/2$. The five groups give
+
+$$
+\boxed{
+\frac{P}{\rho g^{3/2}A^{7/2}}
+=f\!\left(\frac{\lambda}{A},\ \tau\sqrt{\frac{g}{A}},\ \frac{D}{A},\ \frac{L}{A}\right)
+}.
+$$
+
+Matching all four inputs for a 1:10 model in the same water and gravity gives
+
+$$
+\tau_m=\tau_p\sqrt{A_m/A_p}=9/\sqrt{10}=2.85\,\mathrm s,
+\qquad
+P_p=P_m(A_p/A_m)^{7/2}=(1\,\mathrm W)\,10^{7/2}=3.16\,\mathrm{kW}.
+$$
+
+![Wave period and power versus length scale](figures/wave_energy_scale_up.png)
+
+### 3. Turbulent velocity near a wall
+
+The mean velocity $\bar u$ depends on wall shear stress $\tau_w$, distance $y$, density $\rho$, and dynamic viscosity $\mu$. Choose $\tau_w,\rho,\mu$ as repeating variables. The friction velocity $u_*=\sqrt{\tau_w/\rho}$ and kinematic viscosity $\nu=\mu/\rho$ provide velocity and length scales $u_*$ and $\nu/u_*$. Therefore,
+
+$$
+\boxed{u^+=\frac{\bar u}{u_*}=f(y^+),\qquad y^+=\frac{yu_*}{\nu}}.
+$$
+
+The plot uses two illustrative smooth-wall approximations, $u^+=y^+$ in the viscous sublayer and $u^+=\ln(y^+)/0.41+5.2$ in the log-law region. The shaded buffer layer is the transition between the plotted approximations.
+
+![Dimensionless near-wall velocity profile](figures/turbulent_wall_velocity.png)
+
+### 4. Drag on a smooth sphere
+
+For sphere radius $R$, relative speed $U$, fluid density $\rho$, and dynamic viscosity $\mu$, the two groups can be expressed as the drag coefficient and diameter-based Reynolds number:
+
+$$
+C_D=\frac{F_D}{\tfrac12\rho U^2\pi R^2}=f(\mathrm{Re}_D),
+\qquad \mathrm{Re}_D=\frac{2\rho UR}{\mu}.
+$$
+
+Doubling velocity and density with $R$ and $\mu$ fixed multiplies the force scale by eight and the Reynolds number by four. Hence
+
+$$
+\frac{F_{D,2}}{F_{D,1}}=8\frac{C_D(4\mathrm{Re}_{D,1})}{C_D(\mathrm{Re}_{D,1})}.
+$$
+
+The force increases eightfold if $C_D$ is effectively constant over that range. In the Stokes limit, $C_D\propto1/\mathrm{Re}_D$, so the same change gives a factor of two.
+
+
