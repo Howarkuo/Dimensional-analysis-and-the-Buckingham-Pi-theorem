@@ -99,6 +99,9 @@ For a nonrotating, uncharged black hole, the variables $r_s,G,M,c$ yield the dim
 
 Combining the reduced Planck constant $\hbar$, gravitational constant $G$, and speed of light $c$ into a length gives $\ell_P=\sqrt{\hbar G/c^3}\approx1.62\times10^{-35}\,\mathrm m$. The [discussion notebook](ME106_Dimensional_Analysis_Plots.ipynb) plots the Schwarzschild radius, a hypothetical sensitivity of Planck length to $\hbar$, and bladder emptying time.
 
+![3examples.png](3examples.png)
+
+
 ## Worked problem — Liquid drop breakup
 
 The drag force $F_d$ depends on liquid density $\rho$, drop speed $V$, drop diameter $D$, and surface tension $\sigma$. Surface tension is force per unit length, so $[\sigma]=MT^{-2}$. With $V,D,\rho$ as repeating variables, the two dimensionless groups are
