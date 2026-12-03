@@ -241,4 +241,81 @@ $$
 
 The force increases eightfold if $C_D$ is effectively constant over that range. In the Stokes limit, $C_D\propto1/\mathrm{Re}_D$, so the same change gives a factor of two.
 
+## Wind turbine — Water-tank similarity
+
+The prototype operates in air and the model operates in water. Subscripts $p$ and $m$ denote the prototype and model, respectively.
+
+#### (a) Dimensionless groups
+
+The nine quantities are the power output $\dot W$ and eight inputs $\rho,\nu,U,l,b,h,N,\Omega$. Here $\rho$ is fluid density, $\nu$ is kinematic viscosity, $U$ is incoming flow speed, $l,b,h$ are blade length, width, and thickness, $N$ is blade count, and $\Omega$ is angular speed. Using $\rho,U,l$ as three dimensionally independent repeating variables gives $9-3=6$ groups:
+
+$$
+\frac{\dot W}{\rho U^3l^2},\qquad
+\mathrm{Re}=\frac{Ul}{\nu},\qquad
+\lambda_{\rm tip}=\frac{\Omega l}{U},\qquad
+\frac bl,\qquad\frac hl,\qquad N.
+$$
+
+#### (b) Dimensionless power relation
+
+$$
+\frac{\dot W}{\rho U^3l^2}
+=F\!\left(\frac{Ul}{\nu},\frac{\Omega l}{U},\frac bl,\frac hl,N\right).
+$$
+
+The power scale $\rho U^3l^2$ is a mass-flow-rate scale $\rho Ul^2$ multiplied by a kinetic-energy-per-unit-mass scale $U^2$.
+
+#### (c) Match the water model to the air prototype
+
+The prototype has $U_p=5\,\mathrm{m/s}$, $l_p=6\,\mathrm m$, and $\Omega_p=1\,\mathrm{rad/s}$. The model's water speed is $U_m=2\,\mathrm{m/s}$. Use $\nu_{\rm air}=1.5\times10^{-5}\,\mathrm{m^2/s}$ and $\nu_{\rm water}=10^{-6}\,\mathrm{m^2/s}$, with densities $\rho_{\rm air}=1.2\,\mathrm{kg/m^3}$ and $\rho_{\rm water}=1000\,\mathrm{kg/m^3}$.
+
+**Step 1. Match Reynolds numbers to find the model blade length.** Reynolds number compares inertial and viscous effects. The prototype gives
+
+$$
+\mathrm{Re}_p=\frac{U_pl_p}{\nu_{\rm air}}=\frac{5(6)}{1.5\times10^{-5}}=2.0\times10^6.
+$$
+
+Set the model Reynolds number equal to this value. With the water speed specified, the blade length is the quantity to solve for.
+
+$$
+\frac{U_ml_m}{\nu_{\rm water}}=\mathrm{Re}_p
+\quad\Longrightarrow\quad
+l_m=\frac{\mathrm{Re}_p\nu_{\rm water}}{U_m}
+=\frac{(2.0\times10^6)(10^{-6})}{2}
+=\boxed{1.0\,\mathrm m}.
+$$
+
+The model is at $1:6$ geometric scale. Make its width and thickness one-sixth of the prototype values to preserve $b/l$ and $h/l$. Keep the same blade count $N$.
+
+**Step 2. Match tip-speed ratios to find the model angular speed.** The prototype tip speed is $\Omega_pl_p=6\,\mathrm{m/s}$, which is $6/5=1.2$ times the incoming wind speed. The tip must move at the same multiple of the incoming speed in the water tank.
+
+$$
+\lambda_{{\rm tip},m}=\lambda_{{\rm tip},p}=1.2
+\quad\Longrightarrow\quad
+\Omega_m=\frac{1.2\,U_m}{l_m}
+=\frac{1.2(2)}{1}
+=\boxed{2.4\,\mathrm{rad/s}}.
+$$
+
+The smaller rotor turns faster in angular terms. Its tip still travels more slowly in absolute terms, at $2.4\,\mathrm{m/s}$ versus $6.0\,\mathrm{m/s}$.
+
+**Step 3. Match dimensionless power and convert the measurement.** With Reynolds number, tip-speed ratio, the two geometry ratios, and blade count all matched, the function $F$ has the same value for both turbines.
+
+$$
+\frac{\dot W_m}{\rho_mU_m^3l_m^2}
+=\frac{\dot W_p}{\rho_pU_p^3l_p^2}.
+$$
+
+The dimensional power ratio follows by rearranging:
+
+$$
+\frac{\dot W_m}{\dot W_p}
+=\frac{\rho_m}{\rho_p}
+\left(\frac{U_m}{U_p}\right)^3
+\left(\frac{l_m}{l_p}\right)^2
+=\frac{1000}{1.2}\left(\frac25\right)^3\left(\frac16\right)^2
+\approx\boxed{1.48}.
+$$
+
+Water's higher density more than offsets the model's lower incoming speed and smaller blade size. A measured model power of $1.00\,\mathrm W$ therefore corresponds to a prototype power of about $1.00/1.48=\boxed{0.675\,\mathrm W}$ under the stated model.
 
